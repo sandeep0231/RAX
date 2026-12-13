@@ -54,6 +54,7 @@ export const AdventureDetails: React.FC = () => {
   const [adventurers, setAdventurers] = useState<number>(2);
   const [lightboxImage, setLightboxImage] = useState<string | null>(null);
 
+  console.log('Activity Details:', activity);
   if (!activity) {
     return (
       <Container maxWidth="md" sx={{ py: 12, textAlign: 'center' }}>

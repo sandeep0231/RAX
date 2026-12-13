@@ -5,6 +5,13 @@ import flyingFoxImg from '../assets/images/flying_fox_zipline_1794728902996.jpg'
 import kayakingImg from '../assets/images/waterfall_trek_kayaking_1794728903663.jpg';
 import waterfallTrekImg from '../assets/images/mountain_waterfall_trek_1794728903771.jpg';
 
+// Rafting Images
+import waterRaftingImg1 from '../assets/images/Rafting_img/Rafting_img1.jpeg';
+import waterRaftingImg2 from '../assets/images/Rafting_img/Rafting_img2.jpeg';
+import waterRaftingImg3 from '../assets/images/Rafting_img/Rfting_img3.jpeg';
+import waterRaftingImg4 from '../assets/images/Rafting_img/Rfting_img4.jpeg';
+
+
 import type {
   AdventureActivity,
   ComboPackage,
@@ -74,7 +81,7 @@ export const adventureActivities: AdventureActivity[] = [
     description:
       'Starting from the sandy put-in at Marine Drive 26 kilometers upstream of Rishikesh, this signature Himalayan river expedition delivers thrilling white-water hydrology through emerald canyons. Guided by IRF Level-3 certified river captains, your crew navigates ten roaring rapids including Three Blind Mice, Cross Fire, The Wall, and Roller Coaster, with calm canyon stretches for supervised body surfing and a 25-foot cliff jump stop at Mohan Chatti.',
     image: heroRaftingImg,
-    gallery: [heroRaftingImg, kayakingImg, riversideCampImg, waterfallTrekImg],
+    gallery: [waterRaftingImg1, waterRaftingImg2, waterRaftingImg3, ,waterRaftingImg4,waterRaftingImg4],
     price: 1899,
     originalPrice: 2499,
     priceUnit: 'per person',
