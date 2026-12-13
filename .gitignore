@@ -6,3 +6,5 @@ coverage/
 *.log
 .env*
 !.env.example
+
+Bungee_Jump_asset/

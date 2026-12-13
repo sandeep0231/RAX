@@ -12,6 +12,10 @@ import waterRaftingImg3 from '../assets/images/Rafting_img/Rfting_img3.jpeg';
 import waterRaftingImg4 from '../assets/images/Rafting_img/Rfting_img4.jpeg';
 
 
+// bungee Images/videos
+import bungee_jump_vid1 from '../assets/images/Bungee_Jump_asset/bungee_jump_red_grl_1.mp4';
+import bungee_jump_vid2 from '../assets/images/Bungee_Jump_asset/bungee_jump_silvr_grl_2.mp4';
+
 import type {
   AdventureActivity,
   ComboPackage,
@@ -81,7 +85,7 @@ export const adventureActivities: AdventureActivity[] = [
     description:
       'Starting from the sandy put-in at Marine Drive 26 kilometers upstream of Rishikesh, this signature Himalayan river expedition delivers thrilling white-water hydrology through emerald canyons. Guided by IRF Level-3 certified river captains, your crew navigates ten roaring rapids including Three Blind Mice, Cross Fire, The Wall, and Roller Coaster, with calm canyon stretches for supervised body surfing and a 25-foot cliff jump stop at Mohan Chatti.',
     image: heroRaftingImg,
-    gallery: [waterRaftingImg1, waterRaftingImg2, waterRaftingImg3, ,waterRaftingImg4,waterRaftingImg4],
+    gallery: [waterRaftingImg1, waterRaftingImg2, waterRaftingImg3, waterRaftingImg4],
     price: 1899,
     originalPrice: 2499,
     priceUnit: 'per person',
@@ -137,7 +141,7 @@ export const adventureActivities: AdventureActivity[] = [
     description:
       'Engineered to New Zealand safety standards in the dramatic rocky canyon of Mohan Chatti, this 83-meter free-fall plunge delivers pure vertical adrenaline above the Hall River tributary. Our internationally trained jump masters inspect dual-redundant harnesses and calibrated latex cords before every leap, ensuring an unforgettable rebound followed by a calm recovery trek back up the canyon.',
     image: bungeeJumpImg,
-    gallery: [bungeeJumpImg, flyingFoxImg, heroRaftingImg, waterfallTrekImg],
+    gallery: [bungeeJumpImg,bungee_jump_vid1,bungee_jump_vid2],
     price: 3750,
     originalPrice: 4200,
     priceUnit: 'per jump',

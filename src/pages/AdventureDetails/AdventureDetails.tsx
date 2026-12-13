@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
   Accordion,
@@ -34,7 +34,12 @@ import RemoveIcon from '@mui/icons-material/Remove';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import CloseIcon from '@mui/icons-material/Close';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
+import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
+import ChevronRightIcon from '@mui/icons-material/ChevronRight';
+import PlayArrowIcon from '@mui/icons-material/PlayArrow';
 import { useAdventureContext } from '../../context/provider';
+
+const isVideoAsset = (src: string) => /\.(mp4|webm|ogg|mov|m4v)(?:[?#].*)?$/i.test(src);
 
 const departureWaves = [
   { id: '08:00 AM', label: '08:00 AM – Sunrise Batch', status: 'Recommended' },
@@ -52,7 +57,30 @@ export const AdventureDetails: React.FC = () => {
   const [selectedDate, setSelectedDate] = useState<string>('2026-11-20');
   const [departureWave, setDepartureWave] = useState<string>('08:00 AM');
   const [adventurers, setAdventurers] = useState<number>(2);
-  const [lightboxImage, setLightboxImage] = useState<string | null>(null);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const activityGalleryRef = useRef<HTMLDivElement>(null);
+
+  const scrollActivityGallery = (direction: 'previous' | 'next') => {
+    const gallery = activityGalleryRef.current;
+    if (!gallery) return;
+
+    const maxScrollLeft = gallery.scrollWidth - gallery.clientWidth;
+    if (maxScrollLeft <= 0) return;
+
+    const atStart = gallery.scrollLeft <= 1;
+    const atEnd = gallery.scrollLeft >= maxScrollLeft - 1;
+
+    if (direction === 'next' && atEnd) {
+      gallery.scrollTo({ left: 0, behavior: 'smooth' });
+    } else if (direction === 'previous' && atStart) {
+      gallery.scrollTo({ left: maxScrollLeft, behavior: 'smooth' });
+    } else {
+      gallery.scrollBy({
+        left: (direction === 'next' ? 1 : -1) * gallery.clientWidth,
+        behavior: 'smooth',
+      });
+    }
+  };
 
   console.log('Activity Details:', activity);
   if (!activity) {
@@ -81,6 +109,16 @@ export const AdventureDetails: React.FC = () => {
       </Container>
     );
   }
+
+  const lightboxImage =
+    lightboxIndex === null ? null : activity.gallery[lightboxIndex];
+  const changeLightboxImage = (direction: 'previous' | 'next') => {
+    setLightboxIndex((currentIndex) => {
+      if (currentIndex === null || activity.gallery.length === 0) return currentIndex;
+      const offset = direction === 'next' ? 1 : -1;
+      return (currentIndex + offset + activity.gallery.length) % activity.gallery.length;
+    });
+  };
 
   const baseSubtotal = activity.price * adventurers;
   const gstAmount = Math.round(baseSubtotal * 0.05);
@@ -457,49 +495,128 @@ export const AdventureDetails: React.FC = () => {
 
             {/* Activity Gallery Strip */}
             <Box sx={{ mb: 5 }}>
-              <Typography
-                variant="h4"
-                className="font-display"
-                sx={{ fontSize: '1.5rem', fontWeight: 700, color: '#123524', mb: 2 }}
+              <Box
+                sx={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: 2,
+                  mb: 2,
+                }}
               >
-                Expedition Gallery
-              </Typography>
-              <Grid container spacing={2}>
-                {activity.gallery.map((imgUrl, idx) => (
-                  <Grid key={`${imgUrl}-${idx}`} size={{ xs: 6, sm: 3 }}>
+                <Typography
+                  variant="h4"
+                  className="font-display"
+                  sx={{ fontSize: '1.5rem', fontWeight: 700, color: '#123524' }}
+                >
+                  Expedition Gallery
+                </Typography>
+                <Box sx={{ display: 'flex', flexShrink: 0 }}>
+                  <IconButton
+                    aria-label="Scroll gallery to previous photos"
+                    onClick={() => scrollActivityGallery('previous')}
+                    sx={{ color: '#123524', bgcolor: '#E8F5E9', mr: 1 }}
+                  >
+                    <ChevronLeftIcon />
+                  </IconButton>
+                  <IconButton
+                    aria-label="Scroll gallery to next photos"
+                    onClick={() => scrollActivityGallery('next')}
+                    sx={{ color: '#123524', bgcolor: '#E8F5E9' }}
+                  >
+                    <ChevronRightIcon />
+                  </IconButton>
+                </Box>
+              </Box>
+              <Box
+                ref={activityGalleryRef}
+                sx={{
+                  display: 'flex',
+                  gap: 2,
+                  overflowX: 'auto',
+                  overflowY: 'hidden',
+                  scrollSnapType: 'x mandatory',
+                  scrollbarWidth: 'none',
+                  '&::-webkit-scrollbar': { display: 'none' },
+                }}
+              >
+                {activity.gallery.map((mediaUrl, idx) => {
+                  const isVideo = isVideoAsset(mediaUrl);
+
+                  return (
                     <Box
-                      component="button"
-                      onClick={() => setLightboxImage(imgUrl)}
-                      aria-label={`View gallery photo ${idx + 1}`}
+                      key={`${mediaUrl}-${idx}`}
                       sx={{
-                        p: 0,
-                        border: 0,
-                        width: '100%',
-                        aspectRatio: '4 / 3',
-                        borderRadius: 2.5,
-                        overflow: 'hidden',
-                        cursor: 'pointer',
-                        display: 'block',
-                        '&:hover img': { transform: 'scale(1.06)' },
+                        flex: { xs: '0 0 calc((100% - 16px) / 2)', sm: '0 0 calc((100% - 48px) / 4)' },
+                        scrollSnapAlign: 'start',
                       }}
                     >
                       <Box
-                        component="img"
-                        src={imgUrl}
-                        alt={`${activity.title} photo ${idx + 1}`}
-                        referrerPolicy="no-referrer"
+                        component="button"
+                        onClick={() => setLightboxIndex(idx)}
+                        aria-label={`${isVideo ? 'Play gallery video' : 'View gallery photo'} ${idx + 1}`}
                         sx={{
+                          p: 0,
+                          border: 0,
                           width: '100%',
-                          height: '100%',
-                          objectFit: 'cover',
-                          transition: 'transform 260ms ease',
+                          aspectRatio: '1 / 1',
+                          borderRadius: 2.5,
+                          overflow: 'hidden',
+                          cursor: 'pointer',
                           display: 'block',
+                          position: 'relative',
+                          '&:hover img, &:hover video': { transform: 'scale(1.06)' },
                         }}
-                      />
+                      >
+                        {isVideo ? (
+                          <>
+                            <Box
+                              component="video"
+                              src={mediaUrl}
+                              muted
+                              playsInline
+                              preload="metadata"
+                              sx={{
+                                width: '100%',
+                                height: '100%',
+                                objectFit: 'cover',
+                                display: 'block',
+                              }}
+                            />
+                            <PlayArrowIcon
+                              sx={{
+                                position: 'absolute',
+                                top: '50%',
+                                left: '50%',
+                                transform: 'translate(-50%, -50%)',
+                                color: '#FFFFFF',
+                                fontSize: 56,
+                                bgcolor: 'rgba(18,53,36,0.75)',
+                                borderRadius: '50%',
+                                filter: 'drop-shadow(0 2px 6px rgba(0,0,0,0.7))',
+                              }}
+                            />
+                          </>
+                        ) : (
+                          <Box
+                            component="img"
+                            src={mediaUrl}
+                            alt={`${activity.title} photo ${idx + 1}`}
+                            referrerPolicy="no-referrer"
+                            sx={{
+                              width: '100%',
+                              height: '100%',
+                              objectFit: 'cover',
+                              transition: 'transform 260ms ease',
+                              display: 'block',
+                            }}
+                          />
+                        )}
+                      </Box>
                     </Box>
-                  </Grid>
-                ))}
-              </Grid>
+                  );
+                })}
+              </Box>
             </Box>
 
             {/* Expedition FAQs */}
@@ -749,15 +866,15 @@ export const AdventureDetails: React.FC = () => {
 
       {/* Lightbox Dialog */}
       <Dialog
-        open={Boolean(lightboxImage)}
-        onClose={() => setLightboxImage(null)}
+        open={lightboxIndex !== null}
+        onClose={() => setLightboxIndex(null)}
         maxWidth="md"
         fullWidth
       >
         <Box sx={{ position: 'relative', bgcolor: '#123524' }}>
           <IconButton
             aria-label="Close photo preview"
-            onClick={() => setLightboxImage(null)}
+            onClick={() => setLightboxIndex(null)}
             sx={{
               position: 'absolute',
               top: 12,
@@ -769,15 +886,60 @@ export const AdventureDetails: React.FC = () => {
           >
             <CloseIcon />
           </IconButton>
-          {lightboxImage && (
-            <Box
-              component="img"
-              src={lightboxImage}
-              alt={activity.title}
-              referrerPolicy="no-referrer"
-              sx={{ width: '100%', maxHeight: '80vh', objectFit: 'contain', display: 'block' }}
-            />
+          {lightboxImage && activity.gallery.length > 1 && (
+            <>
+              <IconButton
+                aria-label="View previous gallery photo"
+                onClick={() => changeLightboxImage('previous')}
+                sx={{
+                  position: 'absolute',
+                  top: '50%',
+                  left: { xs: 8, sm: 16 },
+                  transform: 'translateY(-50%)',
+                  bgcolor: 'rgba(18,53,36,0.8)',
+                  color: '#FFFFFF',
+                  '&:hover': { bgcolor: '#123524' },
+                }}
+              >
+                <ChevronLeftIcon />
+              </IconButton>
+              <IconButton
+                aria-label="View next gallery photo"
+                onClick={() => changeLightboxImage('next')}
+                sx={{
+                  position: 'absolute',
+                  top: '50%',
+                  right: { xs: 8, sm: 16 },
+                  transform: 'translateY(-50%)',
+                  bgcolor: 'rgba(18,53,36,0.8)',
+                  color: '#FFFFFF',
+                  '&:hover': { bgcolor: '#123524' },
+                }}
+              >
+                <ChevronRightIcon />
+              </IconButton>
+            </>
           )}
+          {lightboxImage &&
+            (isVideoAsset(lightboxImage) ? (
+              <Box
+                component="video"
+                src={lightboxImage}
+                aria-label={`${activity.title} video`}
+                controls
+                autoPlay
+                playsInline
+                sx={{ width: '100%', maxHeight: '80vh', objectFit: 'contain', display: 'block' }}
+              />
+            ) : (
+              <Box
+                component="img"
+                src={lightboxImage}
+                alt={activity.title}
+                referrerPolicy="no-referrer"
+                sx={{ width: '100%', maxHeight: '80vh', objectFit: 'contain', display: 'block' }}
+              />
+            ))}
         </Box>
       </Dialog>
     </Box>
