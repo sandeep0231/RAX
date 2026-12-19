@@ -15,6 +15,21 @@ import waterRaftingImg4 from '../assets/images/Rafting_img/Rfting_img4.jpeg';
 // bungee Images/videos
 import bungee_jump_vid1 from '../assets/images/Bungee_Jump_asset/bungee_jump_red_grl_1.mp4';
 import bungee_jump_vid2 from '../assets/images/Bungee_Jump_asset/bungee_jump_silvr_grl_2.mp4';
+import bungee_jump_img1 from  '../assets/images/Bungee_Jump_asset/bungee_jump_img1.jpeg';
+import bungee_jump_img2 from  '../assets/images/Bungee_Jump_asset/bungee_jump_img2.jpeg';
+
+//Gallery Images
+import bungee_jump_1 from  '../assets/images/Gallery/bg/bg1.jpeg';
+import bungee_jump_2 from  '../assets/images/Gallery/bg/bg2.jpeg';
+import bungee_jump_3 from  '../assets/images/Gallery/bg/bg3.jpeg';
+import bungee_jump_4 from  '../assets/images/Gallery/bg/bg4.jpeg';
+import bungee_jump_5 from  '../assets/images/Gallery/bg/bg5.jpeg';
+import bungee_jump_6 from  '../assets/images/Gallery/bg/bg6.jpeg';
+import bungee_jump_7 from  '../assets/images/Gallery/bg/bg7.jpeg';
+
+
+
+
 
 import type {
   AdventureActivity,
@@ -141,7 +156,7 @@ export const adventureActivities: AdventureActivity[] = [
     description:
       'Engineered to New Zealand safety standards in the dramatic rocky canyon of Mohan Chatti, this 83-meter free-fall plunge delivers pure vertical adrenaline above the Hall River tributary. Our internationally trained jump masters inspect dual-redundant harnesses and calibrated latex cords before every leap, ensuring an unforgettable rebound followed by a calm recovery trek back up the canyon.',
     image: bungeeJumpImg,
-    gallery: [bungeeJumpImg,bungee_jump_vid1,bungee_jump_vid2],
+    gallery: [bungeeJumpImg,bungee_jump_img1,bungee_jump_img2,bungee_jump_vid1,bungee_jump_vid2],
     price: 3750,
     originalPrice: 4200,
     priceUnit: 'per jump',
@@ -584,62 +599,88 @@ export const galleryImages: GalleryImage[] = [
     image: heroRaftingImg,
     caption: 'Crew locking paddles in sync through foaming emerald rollers on the 26 KM descent.',
   },
-  {
+   {
     id: 'gal-2',
-    title: '83m Cantilever Canyon Plunge',
-    category: 'Bungee & Aerial',
-    location: 'Mohan Chatti Gorge',
-    image: bungeeJumpImg,
-    caption: 'Suspended high above the forested river gorge from India’s highest bungee deck.',
-  },
-  {
-    id: 'gal-3',
     title: 'Twilight Bonfire on White River Sands',
     category: 'Camping',
     location: 'Shivpuri Beachfront',
     image: riversideCampImg,
     caption: 'Geodesic Swiss canvas domes glowing warmly beside the quiet evening Ganga.',
   },
+
+  // BG
+  {
+    id: 'gal-3',
+    title: '83m Cantilever Canyon Plunge',
+    category: 'Bungee & Aerial',
+    location: 'Mohan Chatti Gorge',
+    image: bungee_jump_1,
+    caption: 'Suspended high above the forested river gorge from India’s highest bungee deck.',
+  },
   {
     id: 'gal-4',
     title: '140 km/h Flying Fox Valley Glide',
     category: 'Bungee & Aerial',
     location: 'Mohan Chatti Ridge',
-    image: flyingFoxImg,
+    image: bungee_jump_2,
     caption: 'Sweeping panoramic canyon flight 120 meters above turquoise Himalayan currents.',
   },
   {
     id: 'gal-5',
-    title: 'Technical Kayaking & Safety Escort',
-    category: 'River Rafting',
-    location: 'Brahmpuri Rapid Bend',
-    image: kayakingImg,
-    caption: 'Hard-shell whitewater kayaking through boulder gardens in crisp morning light.',
+    title: '83m Cantilever Canyon Plunge',
+    category: 'Bungee & Aerial',
+    location: 'Mohan Chatti Gorge',
+    image: bungee_jump_3,
+    caption: 'Suspended high above the forested river gorge from India’s highest bungee deck.',
   },
   {
     id: 'gal-6',
-    title: 'Neer Garh Multi-Tier Waterfall Trail',
-    category: 'Mountain Views',
-    location: 'Upper Tapovan Ridge',
-    image: waterfallTrekImg,
-    caption: 'Trekkers winding past mossy cascades and emerald plunge pools in lush foothills.',
-  },
-  {
+    title: '140 km/h Flying Fox Valley Glide',
+    category: 'Bungee & Aerial',
+    location: 'Mohan Chatti Ridge',
+    image: bungee_jump_4,
+    caption: 'Sweeping panoramic canyon flight 120 meters above turquoise Himalayan currents.',
+  },{
     id: 'gal-7',
-    title: 'Corporate & College Rafting Fleet',
-    category: 'Group Adventures',
-    location: 'Shivpuri Launch Point',
-    image: heroRaftingImg,
-    caption: 'Multi-raft expeditions coordinated seamlessly for large retreat groups.',
+    title: '83m Cantilever Canyon Plunge',
+    category: 'Bungee & Aerial',
+    location: 'Mohan Chatti Gorge',
+    image: bungee_jump_5,
+    caption: 'Suspended high above the forested river gorge from India’s highest bungee deck.',
   },
   {
     id: 'gal-8',
-    title: 'Sunrise Mist Over Shivpuri Valley',
-    category: 'Mountain Views',
-    location: 'Shivpuri Foothills',
-    image: riversideCampImg,
-    caption: 'Dawn breaking over forested Shivalik ridges right outside our riverside camp.',
+    title: '140 km/h Flying Fox Valley Glide',
+    category: 'Bungee & Aerial',
+    location: 'Mohan Chatti Ridge',
+    image: bungee_jump_6,
+    caption: 'Sweeping panoramic canyon flight 120 meters above turquoise Himalayan currents.',
+  },{
+    id: 'gal-9',
+    title: '83m Cantilever Canyon Plunge',
+    category: 'Bungee & Aerial',
+    location: 'Mohan Chatti Gorge',
+    image: bungee_jump_7,
+    caption: 'Suspended high above the forested river gorge from India’s highest bungee deck.',
   },
+  
+  // {
+  //   id: 'gal-6',
+  //   title: 'Neer Garh Multi-Tier Waterfall Trail',
+  //   category: 'Mountain Views',
+  //   location: 'Upper Tapovan Ridge',
+  //   image: waterfallTrekImg,
+  //   caption: 'Trekkers winding past mossy cascades and emerald plunge pools in lush foothills.',
+  // },
+  // {
+  //   id: 'gal-7',
+  //   title: 'Corporate & College Rafting Fleet',
+  //   category: 'Group Adventures',
+  //   location: 'Shivpuri Launch Point',
+  //   image: heroRaftingImg,
+  //   caption: 'Multi-raft expeditions coordinated seamlessly for large retreat groups.',
+  // },
+
 ];
 
 export const faqData: FAQItem[] = [
